@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dossier Philippe Poutou – Gabriel Jauniau</title>
+  <meta name="description" content="Dossier documentaire sur le parcours médiatique de Philippe Poutou à travers les archives de l'INA, consultable directement en ligne.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .reader { margin-top: 8px; }
+    .reader-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .reader-bar .count { font-weight: 600; color: var(--ink); min-width: 7ch; text-align: center; }
+    .reader-nav { display: flex; align-items: center; gap: 10px; }
+    .reader-nav .btn { margin: 0; padding: 10px 18px; }
+    .reader-nav .btn { white-space: nowrap; }
+    @media (max-width: 640px) { .reader-nav { width: 100%; justify-content: space-between; } .reader-nav .btn { padding: 9px 12px; font-size: .9rem; } }
+    .reader-nav .btn[disabled] { opacity: .35; pointer-events: none; }
+    .reader-stage { max-width: 860px; margin: 0 auto; }
+    .reader-stage img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 30px rgba(18,21,28,.08); }
+    .thumbs { display: flex; gap: 10px; overflow-x: auto; padding: 18px 2px 10px; margin-top: 8px; scroll-snap-type: x proximity; }
+    .thumb { position: relative; flex: none; width: 84px; padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; scroll-snap-align: center; overflow: hidden; }
+    .thumb img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+    .thumb span { position: absolute; right: 4px; bottom: 4px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 600; padding: 1px 6px; border-radius: 999px; }
+    .thumb.on { border-color: var(--accent); }
+    .card ul { padding-left: 1.1rem; color: var(--muted); display: grid; gap: 6px; }
+    .team { color: var(--muted); margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="index.html">Gabriel Jauniau</a>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a class="active" href="index.html#realisations">Réalisations</a></li>
+        <li><a href="competences.html">Compétences</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="page-head">
+    <a class="back" href="index.html#realisations">← Retour aux réalisations</a>
+    <h1>Dossier Philippe Poutou</h1>
+    <p class="lead">Du piquet de grève aux plateaux télévisés : vingt ans de trajectoire médiatique à travers les archives de l'INA.</p>
+    <p class="team">Dossier documentaire · Archives et médiations · Licence 2 Information et Communication<br>Réalisé avec Iman Bermouga et Mina Barnier</p>
+    <div class="cv-actions">
+      <a class="btn" href="#lecture">Lire le dossier</a>
+      <a class="btn outline" href="dossier-poutou/Dossier_Philippe_Poutou.pdf" download="Dossier_Philippe_Poutou.pdf">Télécharger le PDF</a>
+    </div>
+  </div>
+
+  <section class="series">
+    <div class="grid">
+
+      <div class="card">
+        <h3>Contexte</h3>
+        <p>Dossier documentaire réalisé en groupe dans le cadre du cours « Archives et médiations » (Licence 2 Information et Communication). À partir du catalogue et du site de l'Institut national de l'audiovisuel (INA), nous avons étudié l'histoire médiatique de Philippe Poutou, figure du Nouveau Parti anticapitaliste (NPA).</p>
+      </div>
+
+      <div class="card">
+        <h3>Méthodologie</h3>
+        <ul>
+          <li>Repérage des premières apparitions identifiées dans l'INAthèque.</li>
+          <li>Comptage des passages médiatiques par période.</li>
+          <li>Visionnage et analyse de trois extraits.</li>
+          <li>Grille d'analyse : motif de l'invitation, acteurs et interactions, points de vue et arguments.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Contenu</h3>
+        <ul>
+          <li><b>Partie I :</b> un parcours médiatique de vingt ans, de la CGT Ford Blanquefort aux campagnes présidentielles.</li>
+          <li><b>Partie II :</b> trois passages analysés : le débat de France 2 (2012), le portrait de France 3 Aquitaine (2016) et le débat des onze candidats (2017).</li>
+          <li><b>Partie III :</b> bilan de la recherche et limites des archives de l'INA.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Sources</h3>
+        <p>Neuf documents audiovisuels consultés dans le catalogue de l'INA et sur ina.fr, listés en fin de dossier avec leurs références.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="series" id="lecture">
+    <div class="series-head"><h2>Le dossier</h2><p>12 pages · à feuilleter ici</p></div>
+
+    <div class="reader" id="reader">
+      <div class="reader-bar">
+        <div class="reader-nav">
+          <button class="btn outline" type="button" id="prev">← Précédente</button>
+          <span class="count" id="count">1 / 12</span>
+          <button class="btn outline" type="button" id="next">Suivante →</button>
+        </div>
+        <a class="btn outline" href="dossier-poutou/Dossier_Philippe_Poutou.pdf" target="_blank" rel="noopener" style="margin:0">Ouvrir le PDF</a>
+      </div>
+
+      <div class="reader-stage">
+        <img id="page" src="dossier-poutou/page-01.jpg" alt="Dossier Philippe Poutou, page 1 sur 12">
+      </div>
+
+      <div class="thumbs" id="thumbs"><button class="thumb" type="button" data-i="0" aria-label="Page 1"><img src="dossier-poutou/page-01.jpg" alt="" loading="lazy"><span>1</span></button><button class="thumb" type="button" data-i="1" aria-label="Page 2"><img src="dossier-poutou/page-02.jpg" alt="" loading="lazy"><span>2</span></button><button class="thumb" type="button" data-i="2" aria-label="Page 3"><img src="dossier-poutou/page-03.jpg" alt="" loading="lazy"><span>3</span></button><button class="thumb" type="button" data-i="3" aria-label="Page 4"><img src="dossier-poutou/page-04.jpg" alt="" loading="lazy"><span>4</span></button><button class="thumb" type="button" data-i="4" aria-label="Page 5"><img src="dossier-poutou/page-05.jpg" alt="" loading="lazy"><span>5</span></button><button class="thumb" type="button" data-i="5" aria-label="Page 6"><img src="dossier-poutou/page-06.jpg" alt="" loading="lazy"><span>6</span></button><button class="thumb" type="button" data-i="6" aria-label="Page 7"><img src="dossier-poutou/page-07.jpg" alt="" loading="lazy"><span>7</span></button><button class="thumb" type="button" data-i="7" aria-label="Page 8"><img src="dossier-poutou/page-08.jpg" alt="" loading="lazy"><span>8</span></button><button class="thumb" type="button" data-i="8" aria-label="Page 9"><img src="dossier-poutou/page-09.jpg" alt="" loading="lazy"><span>9</span></button><button class="thumb" type="button" data-i="9" aria-label="Page 10"><img src="dossier-poutou/page-10.jpg" alt="" loading="lazy"><span>10</span></button><button class="thumb" type="button" data-i="10" aria-label="Page 11"><img src="dossier-poutou/page-11.jpg" alt="" loading="lazy"><span>11</span></button><button class="thumb" type="button" data-i="11" aria-label="Page 12"><img src="dossier-poutou/page-12.jpg" alt="" loading="lazy"><span>12</span></button></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Gabriel Jauniau ·
+    <a href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="contact.html">Contact</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var N = 12, i = 0;
+  var img = document.getElementById('page'), count = document.getElementById('count');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function go(n, scroll) {
+    if (n < 0 || n >= N) return;
+    i = n;
+    img.src = 'dossier-poutou/page-' + pad(i + 1) + '.jpg';
+    img.alt = 'Dossier Philippe Poutou, page ' + (i + 1) + ' sur ' + N;
+    count.textContent = (i + 1) + ' / ' + N;
+    prev.disabled = i === 0; next.disabled = i === N - 1;
+    thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); });
+    var t = thumbs[i];
+    if (t && t.parentNode.scrollTo) t.parentNode.scrollTo({ left: t.offsetLeft - t.parentNode.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth' });
+    if (scroll) document.getElementById('reader').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  prev.addEventListener('click', function () { go(i - 1, true); });
+  next.addEventListener('click', function () { go(i + 1, true); });
+  thumbs.forEach(function (t, k) { t.addEventListener('click', function () { go(k, false); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') go(i - 1, false);
+    if (e.key === 'ArrowRight') go(i + 1, false);
+  });
+  go(0, false);
+})();
+</script>
+
+</body>
+</html>
