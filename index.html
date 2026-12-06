@@ -6,6 +6,11 @@
   <title>Gabriel Jauniau – Portfolio</title>
   <meta name="description" content="Portfolio de Gabriel Jauniau, étudiant à l'Université Paris Nanterre en Information Communication.">
   <link rel="stylesheet" href="style.css">
+  <style>
+    /* Toute la carte projet est cliquable : le lien « Voir le projet » s'étend sur la carte */
+    .tile-info .btn::after { content: ""; position: absolute; inset: 0; }
+    .tile-info .btn:focus-visible { outline-offset: -4px; }
+  </style>
 </head>
 <body>
 
