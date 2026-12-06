@@ -6,6 +6,21 @@
   <title>Envers et contre le cancer – Gabriel Jauniau</title>
   <meta name="description" content="Projet de conception web sous WordPress : site fictif d'une association de lutte contre le cancer du sein.">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .page-card { display: flex; flex-direction: column; gap: 10px; }
+    .page-card h3 { margin-bottom: 0; }
+    .page-card ul { padding-left: 1.1rem; color: var(--muted); display: grid; gap: 6px; }
+    .page-card a { margin-top: auto; font-weight: 600; }
+    .live { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 0; overflow: hidden; }
+    .live summary { cursor: pointer; padding: 22px 28px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .live summary::-webkit-details-marker { display: none; }
+    .live summary::after { content: "+"; font-size: 1.5rem; line-height: 1; }
+    .live[open] summary::after { content: "–"; }
+    .live-body { padding: 0 28px 28px; }
+    .live-body p { color: var(--muted); margin-bottom: 14px; }
+    .live iframe { display: block; width: 100%; height: 720px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    @media (max-width: 640px) { .live iframe { height: 560px; } .live summary, .live-body { padding-left: 18px; padding-right: 18px; } }
+  </style>
 </head>
 <body>
 
@@ -39,7 +54,7 @@
 
       <div class="card">
         <h3>Contexte</h3>
-        <p>Projet du cours de conception de projet web. Nous avons conçu le site d'une association fictive en suivant le cahier des charges rédigé par un autre groupe, qui jouait le rôle du client.</p>
+        <p>Projet du cours de conception de projet web, réalisé en équipe de trois. Nous avons conçu le site d'une association fictive en suivant le cahier des charges rédigé par un autre groupe, qui jouait le rôle du client.</p>
       </div>
 
       <div class="card">
@@ -56,42 +71,82 @@
 
       <div class="card">
         <h3>Mon rôle</h3>
-        <p>[À compléter : les pages dont tu t'es occupé, le travail sur les maquettes Figma, l'intégration dans WordPress, l'organisation du groupe.]</p>
+        <p>[À compléter : les pages dont tu t'es occupé, le travail sur les maquettes Figma, l'intégration dans WordPress.]</p>
       </div>
 
     </div>
   </section>
 
-  <section class="series">
+  <section class="series" id="maquettes">
+    <div class="series-head"><h2>Maquettes Figma</h2><p>Maquettes graphiques du site</p></div>
+    <iframe title="Maquettes Figma du site Envers et contre le cancer" src="https://embed.figma.com/design/DDvhH1BBYSf8thwxzc9va2/TD2-G2-%C2%B7-Envers-et-contre-le-cancer-%E2%80%94-Maquettes-graphiques?node-id=0-1&embed-host=share" allowfullscreen loading="lazy"
+      style="display:block;width:100%;aspect-ratio:16/10;min-height:360px;border:1px solid var(--line);border-radius:14px;background:var(--surface)"></iframe>
+    <div class="cv-actions"><a class="btn outline" href="https://www.figma.com/design/DDvhH1BBYSf8thwxzc9va2/TD2-G2-%C2%B7-Envers-et-contre-le-cancer-%E2%80%94-Maquettes-graphiques?node-id=0-1" target="_blank" rel="noopener">Ouvrir dans Figma</a></div>
+  </section>
+
+  <section class="series" id="structure">
     <div class="series-head"><h2>Structure du site</h2><p>8 pages</p></div>
     <div class="grid">
-
-      <div class="card">
+      <div class="card page-card">
         <h3>Accueil</h3>
-        <p>Présentation de l'association, trois volets d'information (comprendre la maladie, le dépistage, la prévention), témoignages, Octobre Rose et course caritative, appels à agir.</p>
+        <p>Présente l'association et oriente le visiteur dès l'arrivée.</p>
+        <ul><li>Introduction avec deux boutons : « Comprendre le cancer du sein » et « Découvrir les témoignages »</li><li>Trois volets d'information : comprendre la maladie, le dépistage, la prévention</li><li>Un espace dédié aux témoignages, la mise en avant d'Octobre Rose et de la course caritative</li><li>Trois appels à agir : devenir bénévole, partager son expérience, faire un don</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/" target="_blank" rel="noopener">Voir la page</a>
       </div>
-
-      <div class="card">
+      <div class="card page-card">
         <h3>Comprendre</h3>
-        <p>Informer pour mieux prévenir. <a href="https://cpw.parisnanterre.fr/groupe19/comprendre/" target="_blank" rel="noopener">Voir la page</a></p>
+        <p>Page d'information grand public sur le cancer du sein. Elle rappelle qu'elle ne remplace pas un avis médical.</p>
+        <ul><li>Qu'est-ce que le cancer du sein : définition, types et signes d'alerte</li><li>Le dépistage : dépistage organisé de 50 à 74 ans, recommandations avant 50 ans</li><li>La prévention au quotidien, présentée sans culpabilisation</li><li>Chiffres clés et liens vers des sources publiques (Assurance Maladie, Institut national du cancer)</li><li>Sommaire avec ancres vers chaque section</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/comprendre/" target="_blank" rel="noopener">Voir la page</a>
       </div>
-
-      <div class="card">
+      <div class="card page-card">
         <h3>Agir</h3>
-        <p>Faire un don, devenir bénévole et partager son expérience. <a href="https://cpw.parisnanterre.fr/groupe19/agir/" target="_blank" rel="noopener">Voir la page</a></p>
+        <p>Page d'entrée de l'engagement : elle renvoie vers les trois façons de soutenir l'association.</p>
+        <ul><li>Trois choix : devenir bénévole, partager son expérience, faire un don</li><li>Présentation de la course caritative d'Octobre Rose</li><li>Boutons vers les pages d'action et vers les événements</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/agir/" target="_blank" rel="noopener">Voir la page</a>
       </div>
-
-      <div class="card">
+      <div class="card page-card">
+        <h3>Faire un don</h3>
+        <p>Explique à quoi servirait un don et propose un simulateur de démonstration.</p>
+        <ul><li>Trois missions financées : sensibiliser, accompagner, mobiliser</li><li>Un engagement libre : aucun montant imposé</li><li>Formulaire avec un champ de montant libre et le bouton « Simuler mon don »</li><li>Message de confirmation précisant qu'aucun paiement ni aucune donnée n'est enregistré</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/agir/faire-un-don/" target="_blank" rel="noopener">Voir la page</a>
+      </div>
+      <div class="card page-card">
+        <h3>Devenir bénévole</h3>
+        <p>Invite les visiteurs à rejoindre l'équipe de l'association.</p>
+        <ul><li>Missions proposées : organisation de la course, sensibilisation, projets</li><li>Renvoi depuis la page Agir (bouton « Nous rejoindre »)</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/agir/devenir-benevole/" target="_blank" rel="noopener">Voir la page</a>
+      </div>
+      <div class="card page-card">
+        <h3>Partager son expérience</h3>
+        <p>Espace de témoignages : lire des histoires et partager la sienne.</p>
+        <ul><li>Trois témoignages fictifs selon la situation : personne malade, après la maladie, proche</li><li>Règles de participation : pseudonyme ou anonymat, validation avant publication</li><li>Trois étapes : raconter, choisir, transmettre</li><li>Formulaire de démonstration « Partagez votre expérience », sans envoi réel</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/agir/partager-son-experience/" target="_blank" rel="noopener">Voir la page</a>
+      </div>
+      <div class="card page-card">
         <h3>Les événements</h3>
-        <p>Rendez-vous de l'association, dont Octobre Rose. <a href="https://cpw.parisnanterre.fr/groupe19/les-evenements/" target="_blank" rel="noopener">Voir la page</a></p>
+        <p>Présente la campagne Octobre Rose et la course caritative de l'association.</p>
+        <ul><li>Origines et sens d'Octobre Rose</li><li>La Course des Liens : 5 km, ouverte aux coureurs et aux marcheurs, gratuite</li><li>Programme de la journée, date et lieu</li><li>Formulaire d'inscription simulé</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/les-evenements/" target="_blank" rel="noopener">Voir la page</a>
       </div>
-
-      <div class="card">
+      <div class="card page-card">
         <h3>À propos</h3>
-        <p>Présentation de l'association fictive et de son équipe. <a href="https://cpw.parisnanterre.fr/groupe19/a-propos/" target="_blank" rel="noopener">Voir la page</a></p>
+        <p>Présente l'association, son équipe et ses valeurs, et permet de la contacter.</p>
+        <ul><li>Qui sommes-nous, notre histoire, nos missions : informer, prévenir, rassembler</li><li>Les valeurs : solidarité, bienveillance, accessibilité, engagement</li><li>Coordonnées de démonstration et formulaire de contact simulé</li><li>Liens vers les réseaux sociaux et présentation du projet universitaire</li></ul>
+        <a href="https://cpw.parisnanterre.fr/groupe19/a-propos/" target="_blank" rel="noopener">Voir la page</a>
       </div>
-
     </div>
+  </section>
+
+  <section class="series" id="apercu">
+    <details class="live" id="live">
+      <summary>Aperçu du site en direct</summary>
+      <div class="live-body">
+        <p>Le site s'affiche ci-dessous : tu peux le faire défiler et cliquer dans le cadre. Si le cadre reste vide, le serveur de l'université bloque l'affichage intégré, utilise alors le bouton pour l'ouvrir dans un nouvel onglet.</p>
+        <iframe id="live-frame" title="Site Envers et contre le cancer" loading="lazy"></iframe>
+        <div class="cv-actions"><a class="btn outline" href="https://cpw.parisnanterre.fr/groupe19/" target="_blank" rel="noopener">Ouvrir le site dans un nouvel onglet</a></div>
+      </div>
+    </details>
   </section>
 
 </main>
@@ -103,6 +158,16 @@
     <a href="contact.html">Contact</a>
   </div>
 </footer>
+
+<script>
+(function () {
+  var d = document.getElementById("live");
+  var f = document.getElementById("live-frame");
+  d.addEventListener("toggle", function () {
+    if (d.open && !f.getAttribute("src")) f.setAttribute("src", "https://cpw.parisnanterre.fr/groupe19/");
+  });
+})();
+</script>
 
 </body>
 </html>
