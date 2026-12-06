@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détour Absurde</title>
+  <meta name="description" content="Calculateur de trajets aériens volontairement inefficaces, par Gabriel Jauniau.">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============================ CAPTCHA TROLL ============================ -->
+<div class="captcha" id="captcha">
+  <div class="captcha-card" id="captcha-card">
+    <div class="captcha-head">
+      <p class="eyebrow">Vérification de sécurité</p>
+      <h1>Test anti-robot pour humains qui veulent prendre l'avion très, très longtemps</h1>
+      <p class="muted">Système anti-bot premium conçu pour humilier les gens motivés avec beaucoup trop de style.</p>
+      <div class="chips">
+        <span class="chip">✦ Captcha premium</span>
+        <span class="chip chip-blue">☁ 0 % logique</span>
+        <span class="chip chip-gold">✈ 100 % drama</span>
+      </div>
+    </div>
+
+    <div class="captcha-body">
+      <div class="mission">
+        <div>
+          <p class="eyebrow">Mission du jour</p>
+          <p class="mission-text" id="captcha-instruction"></p>
+          <p class="muted small">Clique sur 3 images (re-clique pour annuler), puis « Vérifier ».</p>
+        </div>
+        <div class="progress">
+          <div class="dots" id="captcha-dots"><i></i><i></i><i></i></div>
+          <span id="captcha-counter">0 / 3</span>
+        </div>
+      </div>
+
+      <div class="tiles" id="captcha-grid"></div>
+      <p class="feedback" id="captcha-feedback" aria-live="polite"></p>
+
+      <div class="captcha-actions">
+        <button type="button" class="btn btn-soft" id="captcha-new">⟳ Nouvelle grille</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-danger" id="captcha-abandon">⚠ Abandonner</button>
+        <button type="button" class="btn btn-primary" id="captcha-verify" disabled>Vérifier →</button>
+      </div>
+      <p class="abandon-note">Abandonner = vous serez un bot toute votre vie</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ APPLICATION ============================ -->
+<div class="app" id="app" hidden>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">
+        <svg viewBox="-14 -14 28 28" width="26" height="26"><path d="M12 0 L-2 -3 L-4 -11 L-7 -11 L-5 -2.5 L-10 -2 L-11 -5 L-13 -5 L-12 0 L-13 5 L-11 5 L-10 2 L-5 2.5 L-7 11 L-4 11 L-2 3 Z" fill="#04111d" transform="rotate(-35)"/></svg>
+      </span>
+      <div>
+        <p class="brand-name">Détour Absurde</p>
+        <p class="muted small">Le trajet le plus long, garanti.</p>
+      </div>
+    </div>
+
+    <div class="mini-stats">
+      <div><b id="stat-countries" class="c-accent">0</b><span>pays</span></div>
+      <div><b id="stat-airports" class="c-accent2">0</b><span>aéroports</span></div>
+      <div><b id="stat-routes" class="c-success">0</b><span>routes</span></div>
+    </div>
+
+    <h2 class="section"><span class="num">1</span> Itinéraire</h2>
+    <div class="route-card">
+      <button type="button" class="slot" id="slot-dep" data-slot="dep" style="--slot-color: var(--accent)">
+        <span class="slot-dot"></span>
+        <span class="slot-text">
+          <span class="slot-label">Départ</span>
+          <span class="slot-value" id="slot-dep-value"></span>
+          <span class="slot-detail" id="slot-dep-detail"></span>
+        </span>
+        <span class="slot-clear" id="clear-dep" role="button" tabindex="0" aria-label="Effacer le départ">✕</span>
+      </button>
+      <div class="swap-row">
+        <span class="line"></span>
+        <button type="button" class="swap" id="swap" title="Inverser départ et arrivée (Ctrl+I)" aria-label="Inverser départ et arrivée">⇅</button>
+      </div>
+      <button type="button" class="slot" id="slot-arr" data-slot="arr" style="--slot-color: var(--success)">
+        <span class="slot-dot"></span>
+        <span class="slot-text">
+          <span class="slot-label">Arrivée</span>
+          <span class="slot-value" id="slot-arr-value"></span>
+          <span class="slot-detail" id="slot-arr-detail"></span>
+        </span>
+        <span class="slot-clear" id="clear-arr" role="button" tabindex="0" aria-label="Effacer l'arrivée">✕</span>
+      </button>
+    </div>
+
+    <p class="picker-title" id="picker-title"></p>
+    <label class="search">
+      <span aria-hidden="true">⌕</span>
+      <input type="search" id="search" placeholder="Rechercher un pays ou un code IATA…" autocomplete="off" spellcheck="false">
+    </label>
+    <ul class="picker" id="picker" role="listbox" aria-label="Liste des pays"></ul>
+
+    <h2 class="section"><span class="num">2</span> Options</h2>
+    <p class="muted small label">Style de voyage</p>
+    <div class="segmented" id="mode-seg">
+      <button type="button" data-value="absurde" class="on">✶ Absurde</button>
+      <button type="button" data-value="raisonnable">Raisonnable</button>
+    </div>
+    <p class="hint" id="mode-hint"></p>
+    <div class="stops-row">
+      <span class="muted small">Escales maximum</span>
+      <div class="segmented compact" id="stops-seg">
+        <button type="button" data-value="1">1</button>
+        <button type="button" data-value="2" class="on">2</button>
+        <button type="button" data-value="3">3</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-primary btn-wide" id="calc" disabled>✈ Calculer le trajet</button>
+    <div class="actions-row">
+      <button type="button" class="btn btn-soft" id="random" title="Choisit deux pays reliés et lance le calcul">⚄ Au hasard</button>
+      <button type="button" class="btn btn-soft" id="reset" title="Tout effacer (Échap)">↺ Réinitialiser</button>
+    </div>
+
+    <p class="shortcuts">Entrée calculer · Ctrl+I inverser · Échap effacer</p>
+    <label class="dev-toggle"><input type="checkbox" id="dev-toggle"> Mode dev (charger mes CSV)</label>
+    <div class="dev-panel" id="dev-panel" hidden>
+      <label class="btn btn-soft btn-small">airports.csv<input type="file" id="file-airports" accept=".csv,text/csv" hidden></label>
+      <label class="btn btn-soft btn-small">routes.csv<input type="file" id="file-routes" accept=".csv,text/csv" hidden></label>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="result-head">
+      <div>
+        <p class="eyebrow" id="kicker"></p>
+        <h2 class="result-title" id="result-title"></h2>
+        <p class="muted" id="result-subtitle"></p>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn btn-soft btn-small" id="replay">↻ Rejouer</button>
+        <button type="button" class="btn btn-soft btn-small" id="skip">⏭ Passer</button>
+      </div>
+    </header>
+
+    <section class="map-card">
+      <div class="map-wrap"><canvas id="map" aria-label="Carte des escales"></canvas></div>
+      <div class="map-foot">
+        <span class="muted small" id="map-info"></span>
+        <span class="legend small muted">
+          <span><i style="background: var(--accent)"></i>départ</span>
+          <span><i style="background: var(--warning)"></i>escale</span>
+          <span><i style="background: var(--success)"></i>arrivée</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="kpis" id="kpis">
+      <div class="kpi" style="--kc: var(--accent)"><p>Distance totale</p><b id="kpi-distance">—</b><small id="kpi-distance-sub"></small></div>
+      <div class="kpi" style="--kc: var(--accent2)"><p>Durée totale</p><b id="kpi-duration">—</b><small id="kpi-duration-sub"></small></div>
+      <div class="kpi" style="--kc: var(--warning)"><p>Escales</p><b id="kpi-stops">—</b><small id="kpi-stops-sub"></small></div>
+      <div class="kpi" style="--kc: var(--lavender)"><p>Facteur de détour</p><b id="kpi-detour">—</b><small id="kpi-detour-sub"></small></div>
+    </section>
+
+    <section class="tabs-card">
+      <div class="tab-bar" role="tablist">
+        <button type="button" role="tab" class="tab on" data-tab="timeline" aria-selected="true">Itinéraire</button>
+        <button type="button" role="tab" class="tab" data-tab="report" aria-selected="false">Rapport détaillé</button>
+        <button type="button" class="copy" id="copy">⧉ Copier le rapport</button>
+      </div>
+      <div class="tab-body">
+        <div id="tab-timeline">
+          <div class="timeline-scroll"><div class="tl" id="timeline"></div></div>
+          <p class="comment" id="comment"></p>
+        </div>
+        <div id="tab-report" hidden><div class="report" id="report"></div></div>
+      </div>
+    </section>
+
+    <p class="status"><i id="status-dot"></i><span id="status-text"></span></p>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
