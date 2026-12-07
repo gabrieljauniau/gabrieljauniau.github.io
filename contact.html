@@ -25,29 +25,29 @@
 <main class="container">
   <section>
     <h2>Contact</h2>
-    <p class="lead">Une opportunité, une question ? N'hésitez pas à me écrire.</p>
+    <p class="lead">Une opportunité, une question ? N'hésitez pas à m'écrire.</p>
 
     <div class="grid">
 
       <div class="card">
         <h3 style="margin-bottom:16px">Mes coordonnées</h3>
         <ul class="contact-list">
-          <li>✉️ <a href="mailto:ton.email@exemple.fr">ton.email@exemple.fr</a></li>
-          <li>💼 <a href="https://www.linkedin.com/in/ton-profil" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li>💻 <a href="https://github.com/ton-pseudo" target="_blank" rel="noopener">GitHub</a></li>
-          <li>📍 [Ville, France]</li>
+          <li>✉️ <a href="mailto:gabrieljauniau@gmail.com">gabrieljauniau@gmail.com</a></li>
+          <li>💼 <a href="https://www.linkedin.com/in/gabriel-jauniau-a766a4311/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>💻 <a href="https://github.com/gabrieljauniau" target="_blank" rel="noopener">GitHub</a></li>
+          <li>📍 Paris, France</li>
           <li>📄 <a href="cv.html">Voir mon CV</a></li>
         </ul>
       </div>
 
       <div class="card">
         <h3 style="margin-bottom:16px">Envoyer un message</h3>
-        <!-- Formulaire gratuit via Formspree : crée un formulaire sur formspree.io et remplace VOTRE_ID -->
-        <form action="https://formspree.io/f/VOTRE_ID" method="POST">
+        <form id="contact-form">
           <input type="text" name="nom" placeholder="Votre nom" required>
           <input type="email" name="email" placeholder="Votre email" required>
           <textarea name="message" placeholder="Votre message" required></textarea>
           <button class="btn" type="submit">Envoyer</button>
+          <p id="form-note" style="color:var(--muted);font-size:.9rem;margin-top:12px">Le bouton ouvre votre messagerie avec le message déjà rédigé.</p>
         </form>
       </div>
 
@@ -58,6 +58,16 @@
 <footer>
   <div class="container">© 2026 Gabriel Jauniau</div>
 </footer>
+
+<script>
+document.getElementById('contact-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var f = e.target;
+  var body = f.message.value + '\n\n' + f.nom.value + '\n' + f.email.value;
+  window.location.href = 'mailto:gabrieljauniau@gmail.com?subject=' +
+    encodeURIComponent('Message depuis le portfolio – ' + f.nom.value) + '&body=' + encodeURIComponent(body);
+});
+</script>
 
 </body>
 </html>
