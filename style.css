@@ -144,6 +144,14 @@ button.btn { justify-self: start; }
 footer { padding: 40px 0 50px; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 40px; }
 footer a { color: var(--ink); font-weight: 500; }
 
+/* Page CV */
+.cv-actions { display: flex; flex-wrap: wrap; margin-top: 22px; }
+.cv-sheet { margin: 24px 0 12px; max-width: 860px; }
+.cv-sheet img {
+  display: block; width: 100%; height: auto; border-radius: 14px;
+  border: 1px solid var(--line); background: #fff; box-shadow: 0 10px 30px rgba(18, 21, 28, .08);
+}
+
 /* Page galerie photo */
 .page-head { padding: 40px 0 8px; }
 .back { display: inline-block; color: var(--muted); font-weight: 500; margin-bottom: 20px; }
